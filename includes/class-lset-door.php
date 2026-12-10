@@ -232,17 +232,19 @@ class LSET_Door {
 		$a = LSET_Install::table( 'attendees' );
 		$b = LSET_Install::table( 'bookings' );
 		LSET_Tickets::ensure_codes( 'b.event_id = %d', array( (int) $event_id ) );
+		// phpcs:disable WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table names only; values are placeholders.
 		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 			$wpdb->prepare(
 				"SELECT a.id, a.booking_id, a.event_id, a.ticket_id, a.seq, a.first_name, a.last_name, a.ticket_code, a.checked_in_at,
 					b.order_id, b.status, b.qty, b.refunded_qty, b.buyer_name
 				FROM $a a JOIN $b b ON b.id = a.booking_id
 				WHERE a.event_id = %d AND b.status IN ('completed','processing','on-hold') AND a.seq <= b.qty - b.refunded_qty
-				ORDER BY a.last_name, a.first_name, b.buyer_name, a.id", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				ORDER BY a.last_name, a.first_name, b.buyer_name, a.id",
 				(int) $event_id
 			),
 			ARRAY_A
 		);
+		// phpcs:enable
 		$out = array();
 		foreach ( $rows as $r ) {
 			$r['refunded'] = false;
@@ -428,21 +430,26 @@ class LSET_Door {
 			'i18n'    => array(
 				'in'        => __( 'Checked in ✓', 'lumaha-simple-event-tickets' ),
 				'already'   => __( 'Already used', 'lumaha-simple-event-tickets' ),
+				/* translators: %s: time */
 				'alreadyAt' => __( 'Checked in at %s', 'lumaha-simple-event-tickets' ),
 				'bad'       => __( 'Not valid', 'lumaha-simple-event-tickets' ),
 				'badText'   => __( 'Cancelled, refunded or not paid. Send them to the organiser.', 'lumaha-simple-event-tickets' ),
 				'other'     => __( 'Wrong event', 'lumaha-simple-event-tickets' ),
+				/* translators: %s: event name */
 				'otherText' => __( 'This ticket is for %s.', 'lumaha-simple-event-tickets' ),
 				'unknown'   => __( 'Ticket not found', 'lumaha-simple-event-tickets' ),
 				'hold'      => __( 'Payment not confirmed', 'lumaha-simple-event-tickets' ),
 				'holdText'  => __( 'The payment hasn\'t come through yet. Check with the organiser, or let them in anyway.', 'lumaha-simple-event-tickets' ),
 				'anyway'    => __( 'Let in anyway', 'lumaha-simple-event-tickets' ),
 				'undo'      => __( 'Undo', 'lumaha-simple-event-tickets' ),
+				/* translators: %s: name */
 				'undoAsk'   => __( 'Undo check-in for %s?', 'lumaha-simple-event-tickets' ),
 				'checkIn'   => __( 'Check in', 'lumaha-simple-event-tickets' ),
 				'next'      => __( 'Scan next', 'lumaha-simple-event-tickets' ),
 				'noName'    => __( '(no name given)', 'lumaha-simple-event-tickets' ),
+				/* translators: %s: name of the person who booked */
 				'bookedBy'  => __( 'Booked by %s', 'lumaha-simple-event-tickets' ),
+				/* translators: 1: checked in, 2: total tickets */
 				'count'     => __( '%1$d of %2$d in', 'lumaha-simple-event-tickets' ),
 				'noCamera'  => __( 'The camera couldn\'t start. Allow camera access for this site, or use the name list or a code.', 'lumaha-simple-event-tickets' ),
 				'offline'   => __( 'No connection. Try again.', 'lumaha-simple-event-tickets' ),
@@ -514,9 +521,10 @@ class LSET_Door {
 </section>
 <div id="result" role="alert" aria-live="assertive"></div>
 <p class="muted" style="margin-top:24px"><?php esc_html_e( 'Volunteers see names and ticket types only. Keep this phone with you and close the page when you\'re done.', 'lumaha-simple-event-tickets' ); ?></p>
-<script>window.lsetDoor = <?php echo wp_json_encode( $cfg ); ?>;</script>
-<script src="<?php echo esc_url( LSET_URL . 'assets/lset-door.js?ver=' . LSET_VERSION ); ?>"></script>
 		<?php
+		wp_register_script( 'lset-door', LSET_URL . 'assets/lset-door.js', array(), LSET_VERSION, true );
+		wp_add_inline_script( 'lset-door', 'window.lsetDoor = ' . wp_json_encode( $cfg ) . ';', 'before' );
+		wp_print_scripts( 'lset-door' );
 		LSET_Tickets::page_end();
 	}
 

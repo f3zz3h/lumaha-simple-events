@@ -375,8 +375,13 @@
 
 	function loadList() {
 		return post( { op: 'list' } ).then( function ( j ) {
-			rows = j.rows || [];
+			var fresh = j.rows || [];
 			listLoaded = Date.now();
+			// Only redraw when something changed, so a tap during a refresh isn't lost.
+			if ( JSON.stringify( fresh ) === JSON.stringify( rows ) && $( 'people' ).childNodes.length ) {
+				return;
+			}
+			rows = fresh;
 			renderList();
 		} ).catch( function ( e ) {
 			$( 'people' ).textContent = e.message;
