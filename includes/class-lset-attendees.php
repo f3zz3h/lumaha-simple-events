@@ -276,6 +276,13 @@ class LSET_Attendees {
 				<a class="button-link" href="<?php echo esc_url( get_edit_post_link( $event_id ) ); ?>"><?php esc_html_e( 'Edit event', 'lumaha-simple-event-tickets' ); ?></a>
 			</p>
 
+			<?php if ( LSET_Door::token( $event_id ) || current_user_can( 'edit_post', $event_id ) ) : ?>
+				<details class="lset-door-details" style="margin:0 0 16px">
+					<summary><strong><?php esc_html_e( 'Volunteer check-in (link and PIN)', 'lumaha-simple-event-tickets' ); ?></strong></summary>
+					<div style="max-width:420px"><?php echo LSET_Door::details_html( $event_id ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></div>
+				</details>
+			<?php endif; ?>
+
 			<table class="widefat striped lset-summary">
 				<thead><tr>
 					<th><?php esc_html_e( 'Ticket', 'lumaha-simple-event-tickets' ); ?></th>

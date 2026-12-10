@@ -42,7 +42,8 @@ class LSET_Admin {
 			return;
 		}
 		$text = '<p>' . esc_html__( 'When you book tickets for an event, we keep the names on each ticket and any answers you give at checkout (for example a child\'s class or dietary needs) with your order, so we can make the attendee list and register for the event and check tickets at the door.', 'lumaha-simple-event-tickets' ) . '</p>'
-			. '<p>' . esc_html__( 'Each ticket has a code, shown as a QR code, that lets anyone holding it see that ticket. Event staff can see who has checked in. These details are not sent to anyone else.', 'lumaha-simple-event-tickets' ) . '</p>';
+			. '<p>' . esc_html__( 'Each ticket has a code, shown as a QR code, that lets anyone holding it see that ticket. Event staff can see who has checked in. These details are not sent to anyone else.', 'lumaha-simple-event-tickets' ) . '</p>'
+			. '<p>' . esc_html__( 'Volunteers who check tickets at the door with an event\'s check-in link and PIN see the names on the tickets and the ticket types, nothing else. Their phone keeps a cookie that lets it use the check-in page until a few hours after the event.', 'lumaha-simple-event-tickets' ) . '</p>';
 		wp_add_privacy_policy_content( __( 'Lumaha Simple Event Tickets', 'lumaha-simple-event-tickets' ), wp_kses_post( $text ) );
 	}
 

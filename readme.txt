@@ -4,7 +4,7 @@ Tags: events, tickets, woocommerce, school, booking
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 0.3.0
+Stable tag: 0.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -40,6 +40,7 @@ Tickets go in the basket as one hidden "Event ticket" product, so your payment g
 
 * Every attendee gets their own ticket with a QR code, emailed when the order is paid, with a page to show or print them
 * Staff scan a ticket with a phone camera and tap **Check in**; a second scan says "Already checked in"
+* Volunteers can check people in on their own phones with no login: each event gets a check-in link and a 6-digit PIN that only work around the event. The page scans tickets with the camera (green tick, "Already used", or red for refunded or other events' tickets) and has a searchable name list. Volunteers see names and ticket types only
 * Attendee list per event with sold and remaining places, a CSV download and a printable register sorted by surname
 
 = Works with caching =
@@ -71,13 +72,15 @@ Yes. Use the shortcodes: `[lset_events]` for upcoming events, `[lset_events past
 
 Administrators and shop managers. To let others see attendees or check people in at the door, give them the `lset_view_attendees` or `lset_check_in` capability with a role editor plugin.
 
+Door volunteers don't need an account: open the event, click **Make check-in link and PIN** in the *Volunteer check-in* box, and give them the link and the PIN. The link works from 3 hours before the event until 3 hours after it ends, and **New PIN** signs every phone out.
+
 = What happens to my data if I delete the plugin? =
 
 Nothing, unless you tick the box under **When the plugin is deleted** in Events → Settings. Then deleting the plugin removes its events, venues, tickets, bookings, settings and tables. WooCommerce orders are never touched, so old orders keep their ticket details.
 
 = Does it send data anywhere? =
 
-No. The plugin makes no requests to other sites. QR codes are drawn by the plugin itself.
+No. The plugin makes no requests to other sites. QR codes are drawn by the plugin itself. The door check-in page reads QR codes with the browser's own barcode reader where there is one, and otherwise with the bundled [jsQR](https://github.com/cozmo/jsQR) library (Apache License 2.0), which runs on the phone.
 
 == Screenshots ==
 
@@ -89,6 +92,10 @@ No. The plugin makes no requests to other sites. QR codes are drawn by the plugi
 6. What staff see when they scan a ticket at the door.
 
 == Changelog ==
+
+= 0.4.0 =
+* Volunteer door check-in with no login: a check-in link and 6-digit PIN for each event (the *Volunteer check-in* box, also on the Attendees screen). Volunteers scan tickets with their phone's camera or use a name list, and see names and ticket types only.
+* The link only works from 3 hours before the event until 3 hours after it ends; wrong PINs are limited and lock the link; a new PIN signs every phone out.
 
 = 0.3.0 =
 * Ready for WordPress.org: a readme.txt, a translation template, and a WordPress.org build of the plugin.
@@ -111,6 +118,9 @@ No. The plugin makes no requests to other sites. QR codes are drawn by the plugi
 * First release: events, tickets through the WooCommerce checkout, bookings and attendee lists.
 
 == Upgrade Notice ==
+
+= 0.4.0 =
+Adds volunteer door check-in with a link and PIN. No changes to your events or bookings.
 
 = 0.3.0 =
 Preparation for WordPress.org. No changes to your events or bookings.

@@ -418,7 +418,7 @@ class LSET_Tickets {
 		return $url;
 	}
 
-	private static function page_start( $title, $status = 200 ) {
+	public static function page_start( $title, $status = 200 ) {
 		if ( ! headers_sent() ) {
 			status_header( $status );
 			nocache_headers();
@@ -483,11 +483,11 @@ h1 { font-size: 22px; margin: 4px 0 12px; }
 		<?php
 	}
 
-	private static function page_end() {
+	public static function page_end() {
 		echo "</main>\n</body>\n</html>\n";
 	}
 
-	private static function message_page( $title, $text, $status = 404 ) {
+	public static function message_page( $title, $text, $status = 404 ) {
 		self::page_start( $title, $status );
 		echo '<div class="card"><h1>' . esc_html( $title ) . '</h1><p>' . esc_html( $text ) . '</p><p><a href="' . esc_url( home_url( '/' ) ) . '">' . esc_html( get_bloginfo( 'name' ) ) . '</a></p></div>';
 		self::page_end();
@@ -582,6 +582,12 @@ h1 { font-size: 22px; margin: 4px 0 12px; }
 	private static function page_ticket( $code, $done ) {
 		$staff = current_user_can( LSET_CAP_CHECKIN );
 		$r     = '' !== $code ? self::by_code( $code ) : null;
+
+		// A volunteer signed in to this event's door page (with its PIN) who scanned with the phone's own camera app.
+		if ( ! $staff && $r && LSET_Door::allowed( (int) $r['event_id'] ) ) {
+			wp_safe_redirect( add_query_arg( 'code', rawurlencode( $code ), LSET_Door::url( (int) $r['event_id'] ) ) );
+			exit;
+		}
 
 		if ( ! $staff ) {
 			if ( ! $r ) {

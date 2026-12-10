@@ -36,6 +36,11 @@ WordPress and WooCommerce, no build step, no licence server.
   ticket; logged-in staff see whether it's valid (paid, refunded, already used) and tap **Check in**.
   Colour, logo and text on the tickets are in Events → Settings → *Tickets*; the email's subject and
   heading in WooCommerce → Settings → Emails → *Event tickets*.
+- **Volunteer check-in with a link and PIN** (the *Volunteer check-in* box on each event): volunteers
+  open the event's check-in link on their own phone and type a 6-digit PIN; no WordPress login. The page
+  scans tickets with the phone's camera (a big green tick, or amber "Already used", or red for refunded,
+  unpaid or another event's ticket) and has a searchable name list for when a code won't scan. They see
+  names and ticket types only. The link works from 3 hours before the event until 3 hours after it ends.
 - **Caching-safe**: event pages hold no counts or nonces; live availability comes from
   `/wp-json/lset/v1/availability/<event>` (sent with `no-store`).
 - **Photo gallery** (optional, the *Photo gallery* box on each event): pick photos from the media library and
@@ -85,6 +90,16 @@ give volunteers the `lset_check_in` capability with the Members plugin). Scan ea
 the phone's camera, open the link and tap **Check in**. A second scan of the same ticket shows "Already
 checked in". If a code won't scan, type the code printed under it at `/?lset_t=` (also linked as **Door
 check-in** on the Attendees screen). The Attendees list and CSV show who has checked in.
+
+**Let volunteers check people in (no login).** Open the event and, in the *Volunteer check-in* box,
+click **Make check-in link and PIN**. Send volunteers the link (or let them scan the box's QR code) and
+tell them the PIN separately, say in the volunteers' group chat and in person on the night. On the night
+each volunteer opens the link, types the PIN once, taps **Start camera** and points it at each ticket.
+A good ticket is checked in straight away; tap **Undo** if it was a mistake. The **Name list** tab finds
+anyone by name (theirs or the booker's). Several phones can check in at once; a ticket only goes in once.
+If an iPhone volunteer scans with the normal Camera app instead, the ticket link opens their check-in
+page and checks it in there. The same details are on the Attendees screen. **New PIN** signs every phone
+out (use it if the PIN gets passed round); after 40 wrong PINs the link locks until a new PIN is made.
 
 **Resend someone's tickets.** Open the order, pick **Email event tickets to the customer** in *Order
 actions* and click the arrow. The order screen also links to the customer's tickets page.
@@ -186,3 +201,7 @@ Each release has three zips:
 GPL-2.0-or-later, the same as WordPress: see [LICENSE](LICENSE). The QR code maker in
 `includes/class-lset-qr.php` follows Project Nayuki's QR Code generator (MIT); its notice is kept at the
 top of that file.
+
+The door check-in page reads QR codes with [jsQR](https://github.com/cozmo/jsQR) 1.4.0 (Apache License
+2.0) on phones that have no built-in barcode reader (iPhones). It's in `assets/vendor/jsQR.min.js`, with
+its licence in `assets/vendor/jsQR-LICENSE.txt`, and only loads on that page.
