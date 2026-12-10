@@ -3,7 +3,7 @@
  * Plugin Name:       Lumaha Simple Event Tickets
  * Plugin URI:        https://github.com/f3zz3h/lumaha-simple-events
  * Description:       School events with tickets sold through the normal WooCommerce checkout. Attendee details per ticket, capacity with short holds, and an attendee list, CSV and printable register for the night.
- * Version:           0.2.1
+ * Version:           0.3.0
  * Author:            Lumaha
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -20,11 +20,12 @@
  *   the ticket and attendee details in the cart item. Woo's checkout and gateways do the rest.
  * - Bookings and attendees are copied into our own tables from the order, and follow its status.
  * - Each attendee gets a ticket with a QR code, emailed when the order is paid and scanned at the door.
+ * - Volunteers scan at the door on their own phones with a per-event link and PIN (no login).
  */
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'LSET_VERSION', '0.2.1' );
+define( 'LSET_VERSION', '0.3.0' );
 define( 'LSET_PLUGIN_FILE', __FILE__ );
 define( 'LSET_DIR', __DIR__ . '/' );
 define( 'LSET_URL', plugin_dir_url( __FILE__ ) );
@@ -54,13 +55,14 @@ require_once LSET_DIR . 'includes/class-lset-orders.php';
 require_once LSET_DIR . 'includes/class-lset-attendees.php';
 require_once LSET_DIR . 'includes/class-lset-qr.php';
 require_once LSET_DIR . 'includes/class-lset-tickets.php';
+require_once LSET_DIR . 'includes/class-lset-door.php';
 
 /**
  * Small entry point. VERSION is read by the release build and the GitHub updater.
  */
 final class Lumaha_Simple_Event_Tickets {
 
-	const VERSION = '0.2.1';
+	const VERSION = '0.3.0';
 
 	/** Plugin settings with their defaults. */
 	public static function settings() {
@@ -94,6 +96,7 @@ final class Lumaha_Simple_Event_Tickets {
 		LSET_Orders::init();
 		LSET_Attendees::init();
 		LSET_Tickets::init();
+		LSET_Door::init();
 		add_action( 'init', function () {
 			load_plugin_textdomain( 'lumaha-simple-event-tickets', false, dirname( plugin_basename( LSET_PLUGIN_FILE ) ) . '/languages' );
 		}, 1 );
